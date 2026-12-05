@@ -1,0 +1,113 @@
+/* Compact screens keep the artwork and controls, without desktop scroll choreography. */
+:root {
+  --p: clamp(14px, 4.5vw, 32px);
+  --py: clamp(13px, 4vw, 27px);
+  --gutter-l: max(var(--p), env(safe-area-inset-left, 0px));
+  --gutter-r: max(var(--p), env(safe-area-inset-right, 0px));
+  --top-gap: calc(var(--py) + env(safe-area-inset-top, 0px));
+  --bottom-safe: env(safe-area-inset-bottom, 0px);
+  --quick: 180ms;
+}
+html { scroll-padding-top: calc(var(--top-gap) + 60px); }
+.section-pad { padding-inline: var(--gutter-l) var(--gutter-r); }
+.header { inset: var(--top-gap) var(--gutter-r) auto var(--gutter-l); transition-duration: 120ms; }
+.header-controls { gap: clamp(1px,1.1vw,8px); }
+.header .brand, .header-controls > a, .header-controls > button,
+.ink-switch, .scroll-explore, .close-reel { min-height: 44px; }
+.header-controls > button, .ink-switch { min-width: 44px; }
+.header-controls > a, .header-controls > button, .ink-switch,
+.scroll-explore, .open-reel, .close-reel { touch-action: manipulation; }
+.header .brand { min-width: 0; }
+.brand-img { max-width: 100%; object-fit: contain; object-position: left center; }
+.header-controls { flex: none; }
+.nav-menu {
+  inset: calc(var(--top-gap) + 54px) var(--gutter-r) auto auto;
+  max-height: calc(100dvh - var(--top-gap) - var(--bottom-safe) - 66px);
+  width: min(420px, calc(100% - var(--gutter-l) - var(--gutter-r)));
+  transition: visibility 0s var(--quick);
+}
+.menu-shade { transition-duration: var(--quick); touch-action: none; }
+.menu-panel {
+  transform: translateY(7px);
+  transition: opacity 140ms, transform var(--quick) var(--ease);
+}
+.menu-open .menu-panel { transition-delay: calc(var(--ord) * 15ms); }
+.menu-links a, .menu-talk, .menu-labs { min-height: 44px; }
+.menu-open, .dialog-open { overscroll-behavior: none; scrollbar-gutter: auto; }
+.js.loading .preloader, .js.entered .preloader, .page-curtain { display: none; }
+.entered .header .brand, .entered .header-controls > *, .js .hero-frame,
+.scroll-strip .cross, .sound[aria-pressed=true] i { animation: none; }
+.sound[aria-pressed=true] { background: rgb(125 125 135 / .16); }
+.sound[aria-pressed=true] i:nth-child(2n) { transform: scaleY(.75); }
+.hero { height: auto; min-height: max(100svh, 440px); padding-top: var(--top-gap);
+  padding-bottom: max(8px,var(--bottom-safe)); grid-template-rows: auto minmax(245px,1fr) 50px; }
+.hero-title { margin-top: 58px; max-width: 25ch; line-height: 1.1; font-size: clamp(1.55rem,6.1vw,2.8rem); }
+.hero-frame { margin-top: 18px; }
+.typefield, .project-proof span { transform: none; }
+.ink-switch, .stage-foot p { flex-shrink: 0; }
+.ink-switch:hover { transform: none; }
+.js .reveal:not(.shown) .unit,
+.js .project-card:not(.shown) .product-media,
+.js .intro-body:not(.shown) .cta:not(:focus-visible) { transform: none; clip-path: none; opacity: 1; }
+.js .reveal.shown .unit, .js .intro-body .reveal.shown .unit { transition: none; }
+.js .intro-body.shown .cta:not(:hover) { transition-delay: 0s; }
+.js .intro-body p { translate: none; }
+html.js .reveal.shown, html.js .project-card.shown, html.js .reel-track.shown {
+  animation: compact-arrive 360ms var(--ease) both;
+}
+@keyframes compact-arrive { from { opacity: .76; translate: 0 7px; } to { opacity: 1; translate: none; } }
+.reel-track { height: auto; min-height: 0; margin-top: 54px; }
+.reel-sticky { position: relative; top: auto; height: auto; aspect-ratio: 1.55; }
+.reel-surface { width: 100%; height: 100%; top: 0; left: 0; transform: none; aspect-ratio: auto; }
+.reel-thread, .reel-marquee, .reel-letter > span + span { display: none; }
+.reel-surface .stage-caption, .reel-state, .reel-crosses .cross { opacity: 1; transform: none; }
+.reel-letter > span:first-child { animation: none!important; translate: none; transition: none; }
+.reel-action { font-size: clamp(1.85rem,7.5vw,4rem);
+  grid-template-columns: minmax(0,1fr) clamp(62px,18vw,125px) minmax(0,1fr); }
+.open-reel { width: clamp(54px,13vw,110px); height: clamp(46px,9vw,67px); pointer-events: auto;
+  transform: translate(-50%,-50%); opacity: 1; }
+.reel-surface:has(.open-reel:is(:hover,:focus-visible)) .reel-crosses .cross { opacity: 1; transform: none; }
+.cinema { height: auto; }
+.cinema-pin { position: relative; height: auto; min-height: min(63svh,525px); background: #17171a; }
+.cinema-words { display: flex; flex-direction: column; padding: clamp(28px,8vw,76px) 0;
+  font-size: clamp(2.4rem,12vw,6.8rem); }
+.cinema-words span { opacity: 1!important; transform: none!important; }
+.cinema-pin.shown .cinema-words span { animation: compact-arrive 380ms var(--ease) both; }
+.cinema-pin.shown .cinema-words span:nth-child(2) { animation-delay: 55ms; }
+.cinema-pin.shown .cinema-words span:nth-child(3) { animation-delay: 110ms; }
+.frames i { transform: none; }
+.eyebrow,.projects-intro,.form-note { font-size: .875rem; }
+.card-info p { font-size: 1rem; line-height: 1.4; }
+.detail-heading .display { font-size: clamp(3rem, 11vw, 6.8rem); }
+.footer { min-height: auto; padding-bottom: calc(24px + var(--bottom-safe)); }
+.foot-lead .display { font-size: clamp(2.52rem,9.5vw,6rem); }
+.reel-dialog { box-sizing: border-box; padding: calc(var(--top-gap) + 58px) var(--gutter-r) calc(18px + var(--bottom-safe)) var(--gutter-l); }
+.reel-dialog .close-reel { top: var(--top-gap); right: var(--gutter-r); }
+.reel-dialog h2 { font-size: clamp(2.7rem,10vw,6rem); }
+.reel-dialog video { width: 100%; max-height: min(64svh,calc(100dvh - var(--top-gap) - var(--bottom-safe) - 155px)); }
+@media (max-width: 560px) {
+  .hero-title { max-width: none; }
+  .project-window { aspect-ratio: 1.4; }
+  .reel-sticky { aspect-ratio: 4/3; }
+  .foot-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .foot-grid .channel { overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  .header-controls { gap: 1px; }
+  .talk-button { padding-inline: 9px; }
+  .wordmark { font-size: 1.2rem; }
+  .display, .philosophy-copy .display { font-size: clamp(2.35rem, 10vw, 3rem); }
+  .foot-grid { grid-template-columns: 1fr; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .hero { min-height: 365px; grid-template-rows: auto minmax(180px,1fr) 44px; }
+  .hero-title { font-size: clamp(1.35rem,3.8vw,2.4rem); max-width: 35ch; }
+  .mobile-proof { display: none; }
+  .desktop-proof { display: grid; inset: 16% 12% 23%; }
+  .desktop-proof .type-proof { height: 100%; }
+  .nav-menu .menu-letter { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal.shown, html.js .project-card.shown, html.js .reel-track.shown,
+  .cinema-pin.shown .cinema-words span { animation: none; }
+}
